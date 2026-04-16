@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17"
+                        xmlns:fx="http://javafx.com/fxml"
+                        fx:controller="com.example.controllers.SharedTaskController"
+                        fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        pannable="true"
+                        style="-fx-background-color: transparent; -fx-background: transparent;">
+        <content>
+                <VBox spacing="14"
+                            style="-fx-background-color: linear-gradient(to bottom right, #0d1117, #131a24); -fx-padding: 22; -fx-font-family: 'Poppins', 'Segoe UI', sans-serif;">
+
+                        <children>
+         <Label fx:id="screenTitle" text="Créer un défi"
+             style="-fx-font-size: 44px; -fx-font-weight: 800; -fx-text-fill: #e6edf7;"/>
+
+        <HBox alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="backButton" text="Retour" prefHeight="36" prefWidth="110" onAction="#handleBackButton"
+                        style="-fx-background-color: #243246; -fx-text-fill: #dbe6f5; -fx-border-color: #344861; -fx-background-radius: 9; -fx-border-radius: 9; -fx-cursor: hand; -fx-font-size: 16px; -fx-font-weight: 700;"/>
+            </children>
+        </HBox>
+
+        <HBox fx:id="filterBar" spacing="10" alignment="CENTER_LEFT"
+                            style="-fx-background-color: #171f2b; -fx-padding: 12 14; -fx-border-color: #2a3443; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <children>
+                                <ComboBox fx:id="filterStatus" prefWidth="160" promptText="Filtrer par statut"
+                                                    style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                                <ComboBox fx:id="filterCategory" prefWidth="190" promptText="Filtrer par catégorie"
+                                                    style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 7; -fx-background-radius: 7;"/>
+                <Button fx:id="filterBtn" text="Appliquer" prefHeight="32" onAction="#handleFilter"
+                                                style="-fx-background-color: #2d7ff9; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: 700;"/>
+                <Button fx:id="clearFilterBtn" text="Effacer" prefHeight="32" onAction="#handleClearFilter"
+                                                style="-fx-background-color: #2a3443; -fx-text-fill: #dbe6f5; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </children>
+        </HBox>
+
+        <TableView fx:id="taskTable" prefHeight="320" minHeight="260" prefWidth="900" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #121a26; -fx-control-inner-background: #121a26; -fx-border-color: #2a3443; -fx-border-width: 1;">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="55"/>
+                <TableColumn fx:id="titleColumn" text="Titre" prefWidth="180"/>
+                <TableColumn fx:id="statusColumn" text="Statut" prefWidth="100"/>
+                <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="130"/>
+                <TableColumn fx:id="difficultyColumn" text="Difficulté" prefWidth="95"/>
+                <TableColumn fx:id="sharedByColumn" text="De" prefWidth="110"/>
+                <TableColumn fx:id="sharedWithColumn" text="À" prefWidth="110"/>
+                <TableColumn fx:id="createdAtColumn" text="Envoyé le" prefWidth="140"/>
+                <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="190"/>
+            </columns>
+            <placeholder><Label text="Aucun défi trouvé." style="-fx-text-fill: #8fa1b8;"/></placeholder>
+        </TableView>
+
+        <HBox fx:id="respondBar" spacing="10" alignment="CENTER_LEFT"
+              style="-fx-background-color: #171f2b; -fx-padding: 10 12; -fx-background-radius: 10; -fx-border-color: #2a3443; -fx-border-radius: 10;">
+            <children>
+                <Label text="Répondre au défi sélectionné:" style="-fx-font-weight: bold; -fx-text-fill: #c8d6e8;"/>
+                <Button fx:id="acceptBtn" text="Accepter" prefHeight="32" onAction="#handleAccept"
+                        style="-fx-background-color: #1f9d62; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: 700;"/>
+                <Button fx:id="rejectBtn" text="Refuser" prefHeight="32" onAction="#handleReject"
+                        style="-fx-background-color: #cc4d4d; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-weight: 700;"/>
+            </children>
+        </HBox>
+
+        <VBox fx:id="receivedDetailsSection" spacing="8"
+              style="-fx-background-color: #171f2b; -fx-padding: 14; -fx-border-color: #2a3443; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <children>
+                <Label text="Détails du défi sélectionné"
+                       style="-fx-text-fill: #e6edf7; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+                <Label fx:id="receivedTitleValue" text="Titre: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label fx:id="receivedFromValue" text="Expéditeur: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label fx:id="receivedStatusValue" text="Statut: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label fx:id="receivedCategoryValue" text="Catégorie: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label fx:id="receivedDifficultyValue" text="Difficulté: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label fx:id="receivedDateValue" text="Envoyé le: -" style="-fx-text-fill: #dbe6f5;"/>
+                <Label text="Description:" style="-fx-text-fill: #c8d6e8; -fx-font-weight: bold;"/>
+                <TextArea fx:id="receivedDescriptionArea" editable="false" wrapText="true" prefHeight="90"
+                          style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <children>
+                        <Label fx:id="receivedAttachmentValue" text="Pièce jointe: Aucune" style="-fx-text-fill: #8fa1b8;"/>
+                        <Button fx:id="openAttachmentButton" text="Ouvrir fichier" onAction="#handleOpenAttachment"
+                                prefHeight="30"
+                                style="-fx-background-color: #243246; -fx-text-fill: #dbe6f5; -fx-border-color: #344861; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox fx:id="sendSection" spacing="12"
+              style="-fx-background-color: #171f2b; -fx-padding: 18; -fx-border-color: #2a3443; -fx-border-width: 1; -fx-border-radius: 12; -fx-background-radius: 12;">
+            <children>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Envoyer à" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                        <ComboBox fx:id="sharedWithComboBox" prefWidth="360" promptText="Sélectionnez un utilisateur"
+                                  style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </children>
+                </HBox>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Catégorie" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                        <ComboBox fx:id="categoryComboBox" prefWidth="260" promptText="Compétences Techniques"
+                                  style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                        <Label text="Choisissez la catégorie du défi" style="-fx-text-fill: #8fa1b8; -fx-font-size: 22px;"/>
+                    </children>
+                </HBox>
+
+                <Label text="Titre du défi" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                <TextField fx:id="titleField" prefHeight="42" promptText="Ex: Apprendre Docker en 24h"
+                           style="-fx-font-size: 22px; -fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+
+                <Label text="Description" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                <TextArea fx:id="descriptionArea" prefHeight="120" wrapText="true"
+                          promptText="Décrivez le défi en détail..."
+                          style="-fx-font-size: 21px; -fx-background-color: #0f1621; -fx-control-inner-background: #0f1621; -fx-text-fill: #f4f8ff; -fx-prompt-text-fill: #b8c4d8; -fx-highlight-fill: #3a67a6; -fx-highlight-text-fill: white; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                <Label text="Décrivez le défi en détail" style="-fx-text-fill: #8fa1b8; -fx-font-size: 21px;"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Difficulté" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                        <ComboBox fx:id="difficultyComboBox" prefWidth="140" promptText="Moyen"
+                                  style="-fx-background-color: #0f1621; -fx-text-fill: #dbe6f5; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+                    </children>
+                </HBox>
+
+                <Label text="Joindre un fichier (optionnel)" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #dbe6f5;"/>
+                <HBox spacing="12" alignment="CENTER_LEFT"
+                      style="-fx-background-color: #0f1621; -fx-padding: 8 10; -fx-border-color: #2f3b4e; -fx-border-radius: 8; -fx-background-radius: 8;">
+                    <children>
+                        <Button fx:id="chooseFileButton" text="Choisir un fichier" prefHeight="30"
+                                onAction="#handleChooseFileButton"
+                                style="-fx-background-color: #243246; -fx-text-fill: #dbe6f5; -fx-border-color: #344861; -fx-border-radius: 8; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                        <Label fx:id="attachmentLabel" text="Aucun fichier choisi"
+                               style="-fx-text-fill: #8fa1b8; -fx-font-size: 21px;"/>
+                    </children>
+                </HBox>
+                <Label text="Formats acceptés: PDF, images (JPG, PNG), documents (DOC, DOCX). Max 5MB"
+                       style="-fx-text-fill: #8fa1b8; -fx-font-size: 20px;"/>
+
+                <ComboBox fx:id="sharedByComboBox" visible="false" managed="false"/>
+                <ComboBox fx:id="statusComboBox" visible="false" managed="false"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <children>
+                        <Button fx:id="addButton" text="Envoyer le défi" prefHeight="38" prefWidth="170" onAction="#handleAddButton"
+                        style="-fx-background-color: #2d7ff9; -fx-text-fill: white; -fx-background-radius: 9; -fx-cursor: hand; -fx-font-weight: bold; -fx-font-size: 20px;"/>
+                        <Button fx:id="sentChallengesButton" text="Défis envoyés" prefHeight="38" prefWidth="150" onAction="#handleSentChallengesButton"
+                        style="-fx-background-color: #243246; -fx-text-fill: #dbe6f5; -fx-border-color: #344861; -fx-background-radius: 9; -fx-border-radius: 9; -fx-cursor: hand; -fx-font-size: 20px;"/>
+                        <Button text="Retour" prefHeight="38" prefWidth="100" onAction="#handleBackButton"
+                        style="-fx-background-color: transparent; -fx-text-fill: #8fa1b8; -fx-cursor: hand; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                        <Button fx:id="updateButton" text="Update" visible="false" managed="false" onAction="#handleUpdateButton"/>
+                        <Button fx:id="deleteButton" text="Delete" visible="false" managed="false" onAction="#handleDeleteButton"/>
+                        <Button fx:id="clearButton" text="Clear" visible="false" managed="false" onAction="#handleClearButton"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

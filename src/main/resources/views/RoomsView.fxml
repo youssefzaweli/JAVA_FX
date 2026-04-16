@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.controllers.RoomsController"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f1428, #121931 60%, #0d1325);">
+
+    <top>
+        <VBox spacing="8" styleClass="content-panel">
+            <padding>
+                <Insets top="14" right="16" bottom="14" left="16"/>
+            </padding>
+            <children>
+                <Label text="Virtual Rooms" styleClass="content-heading"/>
+                <Label text="Join rooms and chat with participants in real time." styleClass="muted-label"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <children>
+                        <Button text="Refresh" onAction="#handleRefresh" styleClass="module-secondary-action"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="backButton" text="← Back" onAction="#handleBackButton" styleClass="module-secondary-action"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox styleClass="content-panel" BorderPane.alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="12" right="16" bottom="16" left="16"/>
+            </padding>
+            <children>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" prefHeight="560" styleClass="rooms-cards-scroll">
+                    <content>
+                        <FlowPane fx:id="roomsCardsPane" hgap="14" vgap="14" prefWrapLength="980" style="-fx-padding: 2;"/>
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

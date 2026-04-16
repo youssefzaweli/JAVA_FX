@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.controllers.RoomDetailController"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f1428, #121931 60%, #0d1325);">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="content-panel">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <children>
+                <Label fx:id="roomNameLabel" text="Room" styleClass="content-heading"/>
+                <Label fx:id="roomStatusLabel" text="ACTIVE" styleClass="role-badge"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="leaveRoomButton" text="Leave Room" onAction="#handleLeaveRoom" styleClass="danger-button"/>
+                <Button fx:id="backButton" text="← Back to Rooms" onAction="#handleBack" styleClass="module-secondary-action"/>
+            </children>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="320" minWidth="320" spacing="10" styleClass="content-panel">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <children>
+                <Label text="Room Details" styleClass="section-title"/>
+                <Label text="Description" styleClass="muted-label"/>
+                <Label fx:id="roomDescriptionLabel" text="-" wrapText="true"/>
+
+                <Label text="Subject" styleClass="muted-label"/>
+                <Label fx:id="roomSubjectLabel" text="-"/>
+
+                <Label text="Creator" styleClass="muted-label"/>
+                <Label fx:id="roomCreatorLabel" text="-"/>
+
+                <Label text="Created" styleClass="muted-label"/>
+                <Label fx:id="roomCreatedAtLabel" text="-"/>
+
+                <Label text="Capacity" styleClass="muted-label"/>
+                <Label fx:id="roomCapacityLabel" text="0/10"/>
+
+                <Separator/>
+                <Label text="Participants" styleClass="section-title"/>
+                <ListView fx:id="participantsListView" VBox.vgrow="ALWAYS" prefHeight="280"/>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" styleClass="content-panel">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <children>
+                <Label text="Chat" styleClass="section-title"/>
+                <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" prefHeight="460" styleClass="chat-scrollpane">
+                    <content>
+                        <VBox fx:id="messagesVBox" spacing="8" styleClass="chat-messages-box" style="-fx-padding: 8;"/>
+                    </content>
+                </ScrollPane>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="messageField" HBox.hgrow="ALWAYS" promptText="Type your message..."/>
+                        <Button fx:id="sendButton" text="Send" onAction="#handleSendMessage" styleClass="module-main-action"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

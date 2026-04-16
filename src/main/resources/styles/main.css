@@ -1,0 +1,314 @@
+/* Unified project theme */
+.root {
+    -fx-bg: #12152a;
+    -fx-surface: #1e2235;
+    -fx-surface-2: #202742;
+    -fx-sidebar: #1a1d2e;
+    -fx-accent: #4d8ef0;
+    -fx-text-primary: #ffffff;
+    -fx-text-muted: #8b92b3;
+
+    -fx-font-family: "Poppins", "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -fx-bg;
+}
+
+.label {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 14px;
+}
+
+.button {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: -fx-text-primary;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-font-weight: 700;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: derive(-fx-accent, -15%);
+}
+
+.button:pressed {
+    -fx-background-color: derive(-fx-accent, -25%);
+}
+
+.main-container,
+.app-card,
+.content-panel,
+.module-card,
+.chat-panel,
+.form-panel {
+    -fx-background-color: -fx-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: #2d3554;
+    -fx-border-radius: 10;
+    -fx-padding: 20;
+    -fx-spacing: 12;
+}
+
+.section-title,
+.content-heading,
+.module-card-title,
+.community-main-title,
+.top-title {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.muted-label,
+.footer-note,
+.community-main-subtitle,
+.module-card-subtitle,
+.community-hero-subtitle,
+.top-user,
+.card-label {
+    -fx-text-fill: -fx-text-muted;
+    -fx-font-size: 11px;
+}
+
+.danger-button {
+    -fx-background-color: #ef4444;
+}
+
+.danger-button:hover {
+    -fx-background-color: #dc2626;
+}
+
+.secondary-button,
+.module-secondary-action,
+.back-link-button {
+    -fx-background-color: #3a4564;
+    -fx-text-fill: #dbe6f5;
+    -fx-border-color: #4a5878;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.secondary-button:hover,
+.module-secondary-action:hover,
+.back-link-button:hover {
+    -fx-background-color: #46557a;
+}
+
+/* Community hub */
+.community-root {
+    -fx-background-color: linear-gradient(to bottom right, #0f1428, #121931 60%, #0d1325);
+}
+
+.community-hero {
+    -fx-background-color: linear-gradient(to right, #26365b, #324a7a, #3c5f92);
+    -fx-background-radius: 10;
+    -fx-border-color: #4d8ef0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.community-hero-title {
+    -fx-text-fill: #e6eeff;
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+}
+
+.community-shell {
+    -fx-background-color: rgba(30, 34, 53, 0.9);
+    -fx-background-radius: 10;
+    -fx-border-color: #2d3554;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.module-main-action {
+    -fx-background-color: -fx-accent;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-padding: 8 14;
+    -fx-background-radius: 8;
+}
+
+.module-main-action:hover {
+    -fx-background-color: derive(-fx-accent, -15%);
+}
+
+.card-value {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+}
+
+/* Inputs and tables */
+.text-field, .text-area, .combo-box, .password-field {
+    -fx-background-color: #0f1628;
+    -fx-text-fill: -fx-text-primary;
+    -fx-border-color: #303754;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.text-input {
+    -fx-text-fill: -fx-text-primary;
+    -fx-prompt-text-fill: #8b92b3;
+    -fx-highlight-fill: #355f9e;
+    -fx-highlight-text-fill: white;
+}
+
+.text-area {
+    -fx-control-inner-background: #0f1628;
+}
+
+.text-area .content {
+    -fx-background-color: #0f1628;
+    -fx-background-radius: 8;
+}
+
+.table-view {
+    -fx-background-color: #141b30;
+    -fx-border-color: #2a3350;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .column-header-background .filler,
+.table-view .corner {
+    -fx-background-color: #1a2239;
+    -fx-border-color: #2a3350;
+}
+
+.table-view .table-cell,
+.table-view .column-header .label {
+    -fx-text-fill: -fx-text-primary;
+}
+
+.table-row-cell {
+    -fx-background-color: #131a2d;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #11182a;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #1a2440;
+}
+
+.separator .line {
+    -fx-border-color: #303754;
+}
+
+.role-badge {
+    -fx-background-color: rgba(77, 142, 240, 0.24);
+    -fx-text-fill: #cfe2ff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 10;
+    -fx-background-radius: 999;
+}
+
+.chat-bubble {
+    -fx-padding: 8 10;
+    -fx-background-radius: 10;
+    -fx-max-width: 520;
+}
+
+.chat-scrollpane {
+    -fx-background-color: #10172b;
+    -fx-background: #10172b;
+    -fx-border-color: #2a3350;
+}
+
+.chat-scrollpane > .viewport {
+    -fx-background-color: #10172b;
+}
+
+.chat-scrollpane .scroll-bar:vertical,
+.chat-scrollpane .scroll-bar:horizontal {
+    -fx-background-color: #17203a;
+}
+
+.chat-messages-box {
+    -fx-background-color: #10172b;
+}
+
+.chat-bubble-me {
+    -fx-background-color: rgba(77, 142, 240, 0.46);
+}
+
+.chat-bubble-other {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+}
+
+.chat-sender {
+    -fx-text-fill: #e4ebff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+.chat-content {
+    -fx-text-fill: #f8fbff;
+    -fx-font-size: 13px;
+}
+
+.chat-time {
+    -fx-text-fill: #93a0be;
+    -fx-font-size: 10px;
+}
+
+.rooms-cards-scroll {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: #2a3350;
+    -fx-border-radius: 8;
+}
+
+.rooms-cards-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.room-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(21, 31, 56, 0.95), rgba(16, 24, 45, 0.95));
+    -fx-border-color: #2f4268;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.room-card:hover {
+    -fx-border-color: #4d8ef0;
+    -fx-effect: dropshadow(gaussian, rgba(77, 142, 240, 0.22), 12, 0.2, 0, 1);
+}
+
+.room-card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #e8efff;
+}
+
+.room-card-description {
+    -fx-text-fill: #cad7f0;
+    -fx-font-size: 13px;
+}
+
+.room-card-meta {
+    -fx-text-fill: #9fb0d3;
+    -fx-font-size: 12px;
+}
+
+.room-capacity-badge {
+    -fx-background-color: rgba(130, 162, 214, 0.22);
+    -fx-text-fill: #d7e4ff;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 10;
+    -fx-background-radius: 999;
+}
+
+.room-card-actions .button {
+    -fx-font-size: 12px;
+    -fx-padding: 7 12;
+}

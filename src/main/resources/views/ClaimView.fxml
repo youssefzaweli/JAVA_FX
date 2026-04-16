@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17"
+        xmlns:fx="http://javafx.com/fxml"
+        fx:controller="com.example.controllers.ClaimController"
+        fitToWidth="true"
+        pannable="true"
+        hbarPolicy="NEVER"
+        style="-fx-background: #0b1222; -fx-background-color: #0b1222;">
+
+    <content>
+    <BorderPane style="-fx-font-family: 'Poppins', 'Segoe UI', sans-serif; -fx-background-color: linear-gradient(to bottom right, #111933, #0e152a 60%, #0a1020 100%);">
+
+    <left>
+        <VBox fx:id="sidebarPanel" prefWidth="210" spacing="8"
+              style="-fx-background-color: #1e1e2f; -fx-padding: 22 14; -fx-border-color: #2a2a42; -fx-border-width: 0 1 0 0;">
+            <children>
+                <Label text="CORE" style="-fx-text-fill: #7e88a8; -fx-font-size: 11px; -fx-font-weight: 700; -fx-padding: 10 6 2 6;"/>
+                <Button text="Dashboard" focusTraversable="false"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8d3ea; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+
+                <Label text="ADDONS" style="-fx-text-fill: #7e88a8; -fx-font-size: 11px; -fx-font-weight: 700; -fx-padding: 10 6 2 6;"/>
+                <Button text="Tables" focusTraversable="false"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8d3ea; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+
+                <Label text="MANAGEMENT" style="-fx-text-fill: #7e88a8; -fx-font-size: 11px; -fx-font-weight: 700; -fx-padding: 10 6 2 6;"/>
+                <Button text="Users" focusTraversable="false"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8d3ea; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+                <Button text="Role Requests" focusTraversable="false"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8d3ea; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+                <Button text="Community Claims" focusTraversable="false"
+                        style="-fx-background-color: rgba(110, 88, 255, 0.22); -fx-border-color: #6e58ff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #dfd6ff; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12;"/>
+                <Button text="Charts" focusTraversable="false"
+                        style="-fx-background-color: transparent; -fx-text-fill: #c8d3ea; -fx-alignment: CENTER_LEFT; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="14" fillWidth="true" maxWidth="1.7976931348623157E308" style="-fx-padding: 16;">
+            <children>
+                <VBox maxWidth="1.7976931348623157E308" style="-fx-background-color: linear-gradient(to right, #22304f, #1e2a44 60%, #223a58); -fx-background-radius: 14; -fx-padding: 16; -fx-border-color: #6b4dff; -fx-border-radius: 14; -fx-border-width: 1.2;">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <children>
+                                <VBox HBox.hgrow="ALWAYS" spacing="4">
+                                    <children>
+                                        <Label fx:id="screenTitle" text="Gestion des Tickets de Support"
+                                               style="-fx-font-size: 28px; -fx-font-weight: 800; -fx-text-fill: #7d5eff;"/>
+                                        <Label fx:id="screenSubtitle" text="Vue d'administration des demandes de support."
+                                               style="-fx-font-size: 14px; -fx-font-weight: 600; -fx-text-fill: #b7c5e4;"/>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="modeBadge" text="0 en cours"
+                                       style="-fx-background-color: linear-gradient(to right, #7a38ff, #bb2fcf); -fx-text-fill: #f5f1ff; -fx-font-size: 13px; -fx-font-weight: 800; -fx-padding: 8 14; -fx-background-radius: 999;"/>
+                                <Button fx:id="backButton" text="Return" prefHeight="32" prefWidth="98" onAction="#handleBackButton"
+                                        style="-fx-background-color: transparent; -fx-text-fill: #7ca5ff; -fx-border-color: #3a5488; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: 700;"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox fx:id="statsBar" spacing="18" alignment="CENTER_LEFT"
+                      visible="false" managed="false"
+                      style="-fx-background-color: #13203a; -fx-padding: 4 8; -fx-background-radius: 6;">
+                    <children>
+                        <Label fx:id="statTotal" text="Total: 0" style="-fx-font-weight: bold; -fx-text-fill: #a8bbdc;"/>
+                        <Label fx:id="statOpen" text="Open: 0" style="-fx-font-weight: bold; -fx-text-fill: #9f8dff;"/>
+                        <Label fx:id="statInProgress" text="In Progress: 0" style="-fx-font-weight: bold; -fx-text-fill: #78b7ff;"/>
+                        <Label fx:id="statResolved" text="Resolved: 0" style="-fx-font-weight: bold; -fx-text-fill: #7fd6a0;"/>
+                        <Label fx:id="statClosed" text="Closed: 0" style="-fx-font-weight: bold; -fx-text-fill: #90a0be;"/>
+                    </children>
+                </HBox>
+
+                    <HBox fx:id="filterBar" spacing="12" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308"
+                      style="-fx-background-color: rgba(41,57,88,0.72); -fx-padding: 14; -fx-border-color: #2f4469; -fx-border-radius: 10; -fx-background-radius: 10;">
+                    <children>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Statut" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #d8e2f7;"/>
+                                <ComboBox fx:id="filterStatus" prefHeight="40" maxWidth="1.7976931348623157E308" onAction="#handleSearch"
+                                          promptText="Tous"
+                                          style="-fx-background-color: #0f1730; -fx-border-color: #8f2bff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #dce7ff;"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Priorite" style="-fx-font-size: 16px; -fx-font-weight: 700; -fx-text-fill: #d8e2f7;"/>
+                                <ComboBox fx:id="filterPriority" prefHeight="40" maxWidth="1.7976931348623157E308" onAction="#handleSearch"
+                                          promptText="Tous"
+                                          style="-fx-background-color: #0f1730; -fx-border-color: #4e6dff; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #dce7ff;"/>
+                            </children>
+                        </VBox>
+                        <TextField fx:id="searchField" visible="false" managed="false"/>
+                        <ComboBox fx:id="filterAssignee" visible="false" managed="false"/>
+                        <Button fx:id="searchBtn" text="Search" visible="false" managed="false" onAction="#handleSearch"/>
+                        <Button fx:id="clearFilterBtn" text="Clear Filter" visible="false" managed="false" onAction="#handleClearFilter"/>
+                    </children>
+                </HBox>
+
+                <TableView fx:id="claimTable" prefHeight="380" minHeight="320" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: rgba(18, 34, 58, 0.82); -fx-border-color: #31456a; -fx-border-width: 1; -fx-background-radius: 12; -fx-border-radius: 12;">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="ID" prefWidth="55"/>
+                        <TableColumn fx:id="titleColumn" text="Titre" prefWidth="250"/>
+                        <TableColumn fx:id="createdByColumn" text="Createur" prefWidth="180"/>
+                        <TableColumn fx:id="statusColumn" text="Statut" prefWidth="130"/>
+                        <TableColumn fx:id="priorityColumn" text="Priorite" prefWidth="130"/>
+                        <TableColumn fx:id="assignedToColumn" text="Assigne a" prefWidth="180"/>
+                        <TableColumn fx:id="createdAtColumn" text="Cree" prefWidth="165"/>
+                        <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="170"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun ticket disponible" style="-fx-text-fill: #94a8ca;"/>
+                    </placeholder>
+                </TableView>
+
+                    <VBox fx:id="formCard" visible="false" managed="false" maxWidth="1.7976931348623157E308"
+                      style="-fx-background-color: #1b2a45; -fx-padding: 18; -fx-border-color: #3a4f75; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10;"
+                        spacing="10">
+                    <children>
+                        <Label text="Ticket Editor" style="-fx-font-size: 22px; -fx-font-weight: 800; -fx-text-fill: #d5e4ff;"/>
+                        <Separator/>
+
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Title" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                <TextField fx:id="titleField" prefHeight="34" style="-fx-background-color: #0f1730; -fx-text-fill: #dce8ff;"/>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="4">
+                            <children>
+                                <Label text="Description" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                <TextArea fx:id="descriptionArea" prefHeight="120" wrapText="true" style="-fx-background-color: #0f1730; -fx-text-fill: #dce8ff;"/>
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <children>
+                                <VBox fx:id="statusSection" spacing="4">
+                                    <children>
+                                        <Label text="Status" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                        <ComboBox fx:id="statusComboBox" prefWidth="180" promptText="Status" style="-fx-background-color: #0f1730;"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4">
+                                    <children>
+                                        <Label text="Priority" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                        <ComboBox fx:id="priorityComboBox" prefWidth="180" promptText="Priority" style="-fx-background-color: #0f1730;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <VBox fx:id="createdBySection" spacing="4">
+                            <children>
+                                <Label text="Created By" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                <ComboBox fx:id="createdByComboBox" prefWidth="260" promptText="Select creator" style="-fx-background-color: #0f1730;"/>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="adminSection" spacing="10">
+                            <children>
+                                <VBox spacing="4">
+                                    <children>
+                                        <Label text="Assign To" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                        <ComboBox fx:id="assignedToComboBox" prefWidth="260" promptText="Assign (optional)" style="-fx-background-color: #0f1730;"/>
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4">
+                                    <children>
+                                        <Label text="Admin Notes" style="-fx-font-size: 14px; -fx-font-weight: 700; -fx-text-fill: #b5c3df;"/>
+                                        <TextArea fx:id="adminNotesArea" prefHeight="70" wrapText="true" style="-fx-background-color: #0f1730; -fx-text-fill: #dce8ff;"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <children>
+                                <Button fx:id="addButton" text="Create Ticket" prefHeight="34" prefWidth="120" onAction="#handleAddButton"
+                                        style="-fx-background-color: #347ab6; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: 700;"/>
+                                <Button fx:id="myTicketsButton" text="My Tickets" prefHeight="34" prefWidth="90" onAction="#handleMyTicketsButton"
+                                        style="-fx-background-color: #ffffff; -fx-text-fill: #344560; -fx-border-color: #d7dde6; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-weight: 700;"/>
+                                <Button fx:id="updateButton" text="Update" prefHeight="34" prefWidth="85" onAction="#handleUpdateButton"
+                                        style="-fx-background-color: #5b74ff; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: 700;"/>
+                                <Button fx:id="deleteButton" text="Delete" prefHeight="34" prefWidth="85" onAction="#handleDeleteButton"
+                                        style="-fx-background-color: #c84f6a; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: 700;"/>
+                                <Button fx:id="clearButton" text="Clear" prefHeight="34" prefWidth="75" onAction="#handleClearButton"
+                                        style="-fx-background-color: #4d5f82; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: 700;"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+        </BorderPane>
+    </content>
+</ScrollPane>

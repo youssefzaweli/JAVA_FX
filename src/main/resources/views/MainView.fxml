@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.controllers.MainController"
+      alignment="CENTER"
+        style="-fx-background-color: linear-gradient(to bottom right, #0f1428, #121931 60%, #0d1325);">
+
+    <children>
+                <VBox styleClass="main-container" alignment="CENTER" spacing="18" maxWidth="420">
+            <children>
+
+                <!-- Title -->
+                <Label text="MindForge"
+                          style="-fx-font-size: 28px; -fx-font-weight: 700; -fx-text-fill: #ffffff;"/>
+                <Label text="Community Module"
+                          style="-fx-font-size: 13px; -fx-text-fill: #8b92b3;"/>
+                <Label fx:id="sessionLabel" text="Logged in as: admin  [Admin]"
+                          style="-fx-font-size: 12px; -fx-text-fill: #8fb9ff; -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <!-- Community Hub — primary action -->
+                <Button fx:id="communityButton"
+                        text="🏠  Community Hub"
+                        prefWidth="300" prefHeight="48"
+                        onAction="#handleCommunityButton"
+                        style="-fx-background-color: #6f42c1; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                <Separator/>
+
+                <Label text="Direct Access"
+                          style="-fx-font-size: 12px; -fx-text-fill: #8b92b3;"/>
+
+                <Button fx:id="chatMessageButton"
+                        text="💬  Chat Messages"
+                        prefWidth="300" prefHeight="42"
+                        onAction="#handleChatMessageButton"/>
+
+                <Button fx:id="claimButton"
+                        text="🎫  Support Tickets"
+                        prefWidth="300" prefHeight="42"
+                        onAction="#handleClaimButton"/>
+
+                <Button fx:id="sharedTaskButton"
+                        text="🏆  Shared Challenges"
+                        prefWidth="300" prefHeight="42"
+                        onAction="#handleSharedTaskButton"/>
+
+                <Separator/>
+
+                <Button fx:id="exitButton"
+                        text="Exit"
+                        prefWidth="300" prefHeight="38"
+                        onAction="#handleExitButton"
+                        styleClass="danger-button"
+                        style="-fx-font-size: 13px;"/>
+            </children>
+            <padding>
+                <Insets top="36" right="40" bottom="36" left="40"/>
+            </padding>
+        </VBox>
+    </children>
+</VBox>
